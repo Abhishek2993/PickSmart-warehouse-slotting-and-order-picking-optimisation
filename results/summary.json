@@ -1,0 +1,164 @@
+{
+  "data": {
+    "orders": 49817,
+    "train_orders": 39673,
+    "test_orders": 10144,
+    "lines": 339622,
+    "skus": 2000,
+    "customers": 3264,
+    "mean_lines_per_order": 6.817391653451633,
+    "median_lines_per_order": 5.0,
+    "assortment_line_coverage_all_prior": 0.6602900152,
+    "sampled_customers": 3273.0,
+    "sampled_orders_before_filter": 52362.0,
+    "sample_line_coverage": 0.6558283062,
+    "top5pct_sku_pick_share": 0.3512443077939581,
+    "top10pct_sku_pick_share": 0.4655389247408709,
+    "top20pct_sku_pick_share": 0.6058159047651226,
+    "top50pct_sku_pick_share": 0.829487222804113,
+    "train_test_spearman": 0.8729639996861437,
+    "top200_overlap_train_test": 0.865,
+    "skus_never_picked_in_train": 0,
+    "skus_never_picked_in_test": 1,
+    "departments": 20,
+    "aisles": 108,
+    "max_lines_per_order": 49,
+    "orders_over_20_lines": 0.027500652387739126
+  },
+  "warehouse": "20 aisles x 100 slots = 2000 slots; aisle length 50 m, pitch 5.0 m, warehouse width 95 m",
+  "pick_config": {
+    "walking_speed": 1.0,
+    "pick_time": 10.0,
+    "capacity": 20,
+    "wave_size": 100,
+    "wave_seed": 0
+  },
+  "affinity_params": {
+    "band": 50,
+    "window": 2.0
+  },
+  "single_order_bootstrap": {
+    "department_vs_random_s_shape_single": {
+      "pct": 12.660105698113465,
+      "ci95": [
+        12.290801200520301,
+        13.014102478181385
+      ]
+    },
+    "department_vs_department_s_shape_single": {
+      "pct": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "department_vs_random_largest_gap_single": {
+      "pct": 9.970198534332154,
+      "ci95": [
+        9.631756952749468,
+        10.30733749966922
+      ]
+    },
+    "department_vs_department_largest_gap_single": {
+      "pct": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "coi_vs_random_s_shape_single": {
+      "pct": 19.040810082035176,
+      "ci95": [
+        18.648534199358977,
+        19.42100714470144
+      ]
+    },
+    "coi_vs_department_s_shape_single": {
+      "pct": 7.305601220293534,
+      "ci95": [
+        6.7714264095311085,
+        7.8348848518451675
+      ]
+    },
+    "coi_vs_random_largest_gap_single": {
+      "pct": 21.429560237377064,
+      "ci95": [
+        21.06706579094155,
+        21.788308077221483
+      ]
+    },
+    "coi_vs_department_largest_gap_single": {
+      "pct": 12.72840938943406,
+      "ci95": [
+        12.256684774271314,
+        13.184874475025822
+      ]
+    },
+    "freq_by_aisle_vs_random_s_shape_single": {
+      "pct": 26.975437241633117,
+      "ci95": [
+        26.545370182902744,
+        27.411931012983985
+      ]
+    },
+    "freq_by_aisle_vs_department_s_shape_single": {
+      "pct": 16.390369667770976,
+      "ci95": [
+        15.868788871853116,
+        16.914568507140576
+      ]
+    },
+    "freq_by_aisle_vs_random_largest_gap_single": {
+      "pct": 23.05097145161854,
+      "ci95": [
+        22.672958417256304,
+        23.436232786308832
+      ]
+    },
+    "freq_by_aisle_vs_department_largest_gap_single": {
+      "pct": 14.529381054199742,
+      "ci95": [
+        14.062691357988365,
+        14.995675580945278
+      ]
+    },
+    "affinity_vs_random_s_shape_single": {
+      "pct": 27.49992507316692,
+      "ci95": [
+        27.082210733326907,
+        27.924933228410183
+      ]
+    },
+    "affinity_vs_department_s_shape_single": {
+      "pct": 16.990883139565373,
+      "ci95": [
+        16.51540898385053,
+        17.50131600412684
+      ]
+    },
+    "affinity_vs_random_largest_gap_single": {
+      "pct": 25.334281529126777,
+      "ci95": [
+        24.97824537908997,
+        25.694659012330508
+      ]
+    },
+    "affinity_vs_department_largest_gap_single": {
+      "pct": 17.065552455598375,
+      "ci95": [
+        16.62342889926855,
+        17.522469994338923
+      ]
+    }
+  },
+  "route_plot": {
+    "batch_orders": 2,
+    "batch_lines": 20,
+    "batch_skus": 20,
+    "random_0_s_shape_m": 965.0,
+    "random_0_optimal_m": 650.0,
+    "affinity_s_shape_m": 644.0,
+    "affinity_optimal_m": 487.0
+  },
+  "runtime_s": 1995
+}
