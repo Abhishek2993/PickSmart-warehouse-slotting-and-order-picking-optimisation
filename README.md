@@ -30,6 +30,7 @@ Changing routing and batching as well, the plain setup (department layout, S-sha
 8. [Reproduce](#8-reproduce)
 9. [Repository layout](#9-repository-layout)
 10. [Resume summary](#10-resume-summary)
+11. [Author](#author)
 
 ---
 
@@ -281,6 +282,10 @@ data/raw/           put the Kaggle CSVs here (git-ignored); SHA256SUMS
 > Compared S-shape, largest-gap and exact/OR-Tools TSP routing with Clarke-Wright and seed batching (−40% travel per order). Validated with tests, bootstrap CIs, an ablation and warehouse-shape/cart-capacity sensitivity; fully reproducible with one command.
 
 Every number above comes from `results/` (headline: largest-gap routing + Clarke-Wright batching, 20-line cart).
+
+## Author
+
+**[Abhishek2993](https://github.com/Abhishek2993)**: design, implementation and analysis.
 
 ## References
 
