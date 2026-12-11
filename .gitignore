@@ -1,0 +1,11 @@
+# data (download separately, see README)
+data/raw/*.csv
+data/raw/*.zip
+data/processed/
+
+# python
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/

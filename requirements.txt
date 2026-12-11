@@ -1,0 +1,13 @@
+# tested with Python 3.13
+numpy==2.5.3
+pandas==3.0.5
+pyarrow==26.0.1
+scipy==1.18.1
+matplotlib==3.11.2
+ortools==9.15.6755
+tabulate==0.10.0
+# tests + notebook
+pytest==9.1.1
+nbformat==5.11.1
+nbconvert==7.18.0
+ipykernel==7.4.0
