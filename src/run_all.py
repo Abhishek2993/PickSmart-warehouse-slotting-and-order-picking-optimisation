@@ -179,8 +179,8 @@ def reduction_bars(summary, path):
 def route_plot(wh, strategies, test, pc, path):
     """One sample batch routed under random and affinity slotting with S-shape and optimal routing.
 
-    The batch is chosen independently of any slotting: the first orders of wave 0, in wave order,
-    added while they fit in the cart. (Choosing e.g. a Clarke-Wright batch formed under one slotting
+    The batch is chosen independently of any slotting: first-fit over wave 0 in wave order (each
+    order is added if it still fits in the cart). (Choosing e.g. a Clarke-Wright batch formed under one slotting
     would favour that slotting, since CW groups orders whose slots are close under that layout.)"""
     apply_style()
     from matplotlib.colors import ListedColormap
@@ -190,7 +190,7 @@ def route_plot(wh, strategies, test, pc, path):
     batch, lines = [], 0
     for i in wave:
         if lines + len(test[i]) > pc.capacity:
-            break
+            continue
         batch.append(int(i))
         lines += len(test[i])
     skus = np.unique(np.concatenate([test[i] for i in batch]))
@@ -210,11 +210,11 @@ def route_plot(wh, strategies, test, pc, path):
             pts = rt.tour_path(wh, info)
         p = np.array(pts)
         col = STRATEGY_COLORS["affinity"] if k == "affinity" else STRATEGY_COLORS["department"]
-        ax.plot(p[:, 0], p[:, 1], color=col, lw=1.6, alpha=0.9)
+        ax.plot(p[:, 0], p[:, 1], color=col, lw=1.6, alpha=0.9, zorder=5)
         name = "Affinity" if k == "affinity" else "Random (seed 0)"
         ax.set_title(f"{name}, {LABEL[r]}: {L:.0f} m", fontsize=10)
         out[f"{k}_{r}_m"] = round(float(L), 1)
-    fig.suptitle(f"One batch ({len(batch)} orders, {len(skus)} SKUs, first orders of wave 0) under two "
+    fig.suptitle(f"One batch ({len(batch)} orders, {len(skus)} SKUs, first-fit from wave 0) under two "
                  "slottings and two routing methods; black = pick slots", fontweight="bold", y=1.02)
     fig.savefig(path)
     plt.close(fig)
