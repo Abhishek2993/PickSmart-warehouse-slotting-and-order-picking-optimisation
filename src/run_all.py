@@ -177,43 +177,66 @@ def reduction_bars(summary, path):
 
 
 def route_plot(wh, strategies, test, pc, path):
-    """One CW batch (first wave, the tour with the most orders under random seed 0), routed under
-    random and affinity slotting with S-shape and optimal routing."""
+    """One sample batch routed under random and affinity slotting with S-shape and optimal routing.
+
+    The batch is chosen independently of any slotting: the first orders of wave 0, in wave order,
+    added while they fit in the cart. (Choosing e.g. a Clarke-Wright batch formed under one slotting
+    would favour that slotting, since CW groups orders whose slots are close under that layout.)"""
     apply_style()
+    from matplotlib.colors import ListedColormap
+
     from .batching import make_waves
     wave = make_waves(len(test), pc.wave_size, pc.wave_seed)[0]
-    ids = [int(i) for i in wave if len(test[i]) <= pc.capacity]
-    a0 = strategies["random_0"]
-    tours = batch_orders([a0[test[i]] for i in ids], "cw", pc.capacity, rt.largest_gap, wh,
-                         wave_size=10**9, seed=0)
-    # map back: choose the tour with most orders; recover its orders by slot sets
-    best = max(tours, key=lambda t: (t.n_orders, t.lines))
-    skus = np.unique(np.concatenate([np.where(np.isin(a0, best.slots))[0]]))
+    batch, lines = [], 0
+    for i in wave:
+        if lines + len(test[i]) > pc.capacity:
+            break
+        batch.append(int(i))
+        lines += len(test[i])
+    skus = np.unique(np.concatenate([test[i] for i in batch]))
     panels = [("random_0", "s_shape"), ("random_0", "optimal"), ("affinity", "s_shape"), ("affinity", "optimal")]
-    fig, axes = plt.subplots(1, 4, figsize=(20, 6))
+    fig, axes = plt.subplots(1, 4, figsize=(20, 4.4))
+    out = {"batch_orders": len(batch), "batch_lines": lines, "batch_skus": int(len(skus))}
     for ax, (k, r) in zip(axes, panels):
         slots = strategies[k][skus]
         hl = np.zeros(wh.cfg.n_slots)
         hl[slots] = 1
-        from matplotlib.colors import ListedColormap
         plot_layout(wh, None, values=hl, ax=ax, cmap=ListedColormap(["#f2f2f2", "#191919"]), vmax=1,
                     show_cbar=False)
         if r == "s_shape":
-            pts = rt.s_shape_path(wh, slots)
-            L = rt.s_shape(wh, slots)
+            pts, L = rt.s_shape_path(wh, slots), rt.s_shape(wh, slots)
         else:
             L, info = rt.optimal(wh, slots, return_tour=True)
             pts = rt.tour_path(wh, info)
         p = np.array(pts)
         col = STRATEGY_COLORS["affinity"] if k == "affinity" else STRATEGY_COLORS["department"]
         ax.plot(p[:, 0], p[:, 1], color=col, lw=1.6, alpha=0.9)
-        ax.set_title(f"{'Affinity' if k == 'affinity' else 'Random (seed 0)'} slotting, {LABEL[r]}: {L:.0f} m",
-                     fontsize=10)
-    fig.suptitle(f"The same batch ({int(best.n_orders)} orders, {len(skus)} SKUs) under two slottings and two "
-                 "routing methods", fontweight="bold")
+        name = "Affinity" if k == "affinity" else "Random (seed 0)"
+        ax.set_title(f"{name}, {LABEL[r]}: {L:.0f} m", fontsize=10)
+        out[f"{k}_{r}_m"] = round(float(L), 1)
+    fig.suptitle(f"One batch ({len(batch)} orders, {len(skus)} SKUs, first orders of wave 0) under two "
+                 "slottings and two routing methods; black = pick slots", fontweight="bold", y=1.02)
     fig.savefig(path)
     plt.close(fig)
-    return {"batch_orders": int(best.n_orders), "batch_skus": int(len(skus))}
+    return out
+
+
+def remake_figures():
+    """Redraw figures 04-06 from saved tables (no re-simulation): python -m src.run_all --figures-only"""
+    ds = build_dataset()
+    wh = Warehouse(WarehouseConfig())
+    train, test = ds.orders("train"), ds.orders("test")
+    tun = pd.read_csv(TAB / "affinity_tuning_validation.csv")
+    strategies = fit_strategies(ds, wh, train, best_params(tun))
+    reduction_bars(pd.read_csv(TAB / "main_results.csv"), FIG / "04_reduction_vs_random.png")
+    rp = route_plot(wh, strategies, test, PickConfig(), FIG / "05_route.png")
+    sensitivity_plot(pd.read_csv(TAB / "sensitivity.csv"), FIG / "06_sensitivity.png")
+    sp = RES / "summary.json"
+    if sp.exists():
+        summ = json.loads(sp.read_text())
+        summ["route_plot"] = rp
+        sp.write_text(json.dumps(summ, indent=2))
+    return rp
 
 
 # ------------------------------------------------------------------ main
@@ -378,4 +401,9 @@ def sensitivity_plot(sens, path):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--quick", action="store_true", help="smaller tuning grid, TSP sample and sensitivity set")
-    main(**vars(ap.parse_args()))
+    ap.add_argument("--figures-only", action="store_true", help="redraw figures 04-06 from saved tables")
+    args = ap.parse_args()
+    if args.figures_only:
+        print(remake_figures())
+    else:
+        main(quick=args.quick)
